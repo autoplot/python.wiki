@@ -5,6 +5,34 @@ with this interface (as all of Autoplot is available to Python) and this documen
 describe them.
 
 # Loading data into Python using Autoplot
+```python
+from autoplot import *
+
+# Download autoplot.jar if needed and return Python bridge object
+javaaddpath('http://autoplot.org/latest/autoplot.jar')
+  
+# Create Autoplot Data Set
+apds = APDataSet()
+
+# Set URI
+apds.setDataSetURI('http://autoplot.org/data/swe-np.xls?column=data&depend0=dep0')
+
+# Get the data
+apds.doGetDataSet()
+
+print(apds.toString())
+# http://autoplot.org/data/swe-np.xls?column=data&depend0=dep0
+# data: data[dep0=288] (dimensionless)
+# dep0: dep0[288] (days since 1899-12-30T00:00:00.000Z) (DEPEND_0)
+
+# Extract data values
+vv = to_ndarray(apds, 'data')
+tt = to_ndarray(apds, 'dep0')
+
+from matplotlib import pyplot as plt
+plt.plot(tt,vv)
+plt.show()
+```
 
 # Plotting from Python to Autoplot
 The typical use for the library is to provide Autoplot's data loading to Python, but it can
