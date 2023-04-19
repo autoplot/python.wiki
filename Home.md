@@ -47,6 +47,7 @@ and send plot commands to Autoplot.
 from autoplot import autoplot
 autoplot.applot([1,2,3,4,5,6,7],[4,5,6,4,5,6,7])  # plots using the default plot.
 autoplot.applot(1,[1,2,3,4,5,6,7],[4,5,6,4,5,6,7])  # adds a plot which is identified as plot #1
-
+autoplot.load('https://github.com/autoplot/dev/demos/tools/layout/2v_2h.vap')
+for i in range(4): autoplot.applot(i,[1,2,3,4,5,6,7],[4,5,6,4,5,6,7]) 
 ```
 
