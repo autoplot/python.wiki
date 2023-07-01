@@ -7,8 +7,19 @@ The interface will provide the primary functions:
   * this model should work well with existing analysis packages like SpacePy and SunPy.
 * export data to Autoplot supported formats
 * launch Autoplot, thwarting Mac security
-* plot Python data in Autoplot thick client
+* plot Python data in Autoplot thick client, providing fast, interactive graphics.
 * Use Autoplot to create static plots for Jupyter environment.
 
+# Loading data into Python
+Autoplot's Jython has provided a rich and convenient environment for handling data.  It's getDataSet call provides a one-line call to load data, while the IDL, Matlab, and old Python interfaces would require interaction with a stateful "apds" object.  This was because typically the getDataSet call loads multiple arrays of data, for example the time and the density.  These are handled within the Autoplot Jython environment with the QDataSet object, but the SpacePy data object can also hold multiple arrays.  This would allow the Python scripts to look more like Autoplot's Jython scripts.
 
+```Python
+ds = ap.getDataSet('vap+cdaweb:ds=OMNI2_H0_MRG1HR&id=N1800&timerange=Oct+2016')
+ap.plot(ds)
+```
 
+# Launching Autoplot
+A new use case for this interface will be to launch Autoplot, starting up the thick Java client for interactive analysis.  Python is able to call into JPype and start up the Java/Swing event thread and Autoplot GUI, this has been verified.  
+```python
+ap.plot()
+```
