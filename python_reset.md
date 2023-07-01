@@ -1,6 +1,6 @@
 The old JPYPE interface isn't working properly now, and its interface was designed originally for IDL and Matlab.  It's time to redesign this interface to be more comfortable and conventional in the Python environment.  This should be designed from the perspective of the scientist working in Python, and how they would expect and benefit from this interface.  Further, Python makes this trivial to install, and it might be a nice mode where Autoplot can be launched from within the Python environment where the scientist is working already.
 
-**Example code in this document is hypothetical, and is not implemented**
+**Example code in this document is hypothetical, and is not implemented!**
 
 The interface will provide the primary functions:
 * load data into Python for handling
@@ -20,6 +20,13 @@ ds = ap.getDataSet('vap+cdaweb:ds=OMNI2_H0_MRG1HR&id=N1800&timerange=Oct+2016')
 ap.plot(ds)
 ```
 
+# Exporting data using Autoplot
+Autoplot contains the knowledge for loading data from many sources, but also exports to many sources.  This should also look like the formatDataSet command in Autoplot's Jython:
+```python
+ap.formatDataSet(ds,'/tmp/ap/data.cdf')
+```
+This command would take the data in ds and format it as a cdf file.
+
 # Launching Autoplot
 A new use case for this interface will be to launch Autoplot, starting up the thick Java client for interactive analysis.  Python is able to call into JPype and start up the Java/Swing event thread and Autoplot GUI, this has been verified.  To launch Autoplot, something like the following command could be used: 
 ```python
@@ -30,3 +37,6 @@ It would be nice if multiple Autoplot instances could be managed, so maybe a str
 slices_ap = ap.start('slices')
 slices_ap.plot(ds)
 ```
+
+# Creating static plots for Jupyter notebooks
+Jupyter notebooks provide a popular way for an analysis to be scripted, and Autoplot should be made to contribute to this enviroment as well.
