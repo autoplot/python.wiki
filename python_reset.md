@@ -17,15 +17,21 @@ Autoplot's Jython has provided a rich and convenient environment for handling da
 
 ```Python
 ds = ap.getDataSet('vap+cdaweb:ds=OMNI2_H0_MRG1HR&id=N1800&timerange=Oct+2016')
-ap.plot(ds)
+from matplotlib import pyplot as plt
+plt.plot( ap.xtags(ds),ds )
+plt.show()
 ```
 
 # Exporting data using Autoplot
-Autoplot contains the knowledge for loading data from many sources, but also exports to many sources.  This should also look like the formatDataSet command in Autoplot's Jython:
+Autoplot contains the knowledge for loading data from many sources, but also format data to many data formats from CDF to WAV files.  This should also look like the formatDataSet command in Autoplot's Jython:
 ```python
 ap.formatDataSet(ds,'/tmp/ap/data.cdf')
 ```
 This command would take the data in ds and format it as a cdf file.
+
+# Plotting in Python
+The Autoplot application should provide rich plotting capabilities to Python.  Autoplot handles data in many different formats creating line plots and spectrograms, and many other graphic types.  These graphics are interactive, typically painting data in milliseconds so that graphics are interactive.  This supports
+"live" axes which can be rapidly set to optimal ranges, crosshair digitizers and interactive slicing, and property editors with access to many controls for fine tuning.
 
 # Launching Autoplot
 A new use case for this interface will be to launch Autoplot, starting up the thick Java client for interactive analysis.  Python is able to call into JPype and start up the Java/Swing event thread and Autoplot GUI, this has been verified.  To launch Autoplot, something like the following command could be used: 
