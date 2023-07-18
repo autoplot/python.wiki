@@ -51,3 +51,12 @@ autoplot.load('https://github.com/autoplot/dev/demos/tools/layout/2v_2h.vap')
 for i in range(4): autoplot.applot(i,[1,2,3,4,5,6,7],[4,5,6,4,5,6,7]) 
 ```
 
+# Starting Autoplot from Python
+We can leverage the Python code distribution system pip to distribute the Autoplot single jar and
+launch into it from Python.
+
+```python
+import autoplot
+autoplot.javaaddpath()  # or autoplot.javaaddpath('http://autoplot.org/devel/autoplot.jar') for a different version
+autoplot.start() # soon
+```
