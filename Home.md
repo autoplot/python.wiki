@@ -57,6 +57,5 @@ launch into it from Python.
 
 ```python
 import autoplot
-autoplot.javaaddpath()  # or autoplot.javaaddpath('http://autoplot.org/devel/autoplot.jar') for a different version
-autoplot.start() # soon
+autoplot.start('20230720a')  # v2023a_8 is the first version which will support this, and then a no-arg call can be used.
 ```
