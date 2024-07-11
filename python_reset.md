@@ -45,4 +45,4 @@ slices_ap.plot(ds)
 ```
 
 # Creating static plots for Jupyter notebooks
-Jupyter notebooks provide a popular way for an analysis to be scripted, and Autoplot should be made to contribute to this enviroment as well.
+Jupyter notebooks provide a popular way for an analysis to be scripted, and Autoplot should be made to contribute to this environment as well.
