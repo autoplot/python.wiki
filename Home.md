@@ -6,19 +6,11 @@ describe them.
 
 # Loading data into Python using Autoplot
 ```python
-from autoplot import *
+import autoplot as ap
 
-# Download autoplot.jar if needed and return Python bridge object
-javaaddpath('http://autoplot.org/latest/autoplot.jar')
-  
-# Create Autoplot Data Set
-apds = APDataSet()
+ap.init()
 
-# Set URI
-apds.setDataSetURI('http://autoplot.org/data/swe-np.xls?column=data&depend0=dep0')
-
-# Get the data
-apds.doGetDataSet()
+apds= ap.getDataSet('http://autoplot.org/data/swe-np.xls?column=data&depend0=dep0')
 
 print(apds.toString())
 # http://autoplot.org/data/swe-np.xls?column=data&depend0=dep0
@@ -26,8 +18,8 @@ print(apds.toString())
 # dep0: dep0[288] (days since 1899-12-30T00:00:00.000Z) (DEPEND_0)
 
 # Extract data values
-vv = to_ndarray(apds, 'data')
-tt = to_ndarray(apds, 'dep0')
+vv = ap.to_ndarray(apds, 'data')
+tt = ap.to_ndarray(apds, 'dep0')
 
 from matplotlib import pyplot as plt
 plt.plot(tt,vv)
@@ -44,11 +36,11 @@ tells Autoplot to listen to commands on that port.  Python will write temporary 
 and send plot commands to Autoplot.
 
 ```python
-from autoplot import autoplot
-autoplot.applot([1,2,3,4,5,6,7],[4,5,6,4,5,6,7])  # plots using the default plot.
-autoplot.applot(1,[1,2,3,4,5,6,7],[4,5,6,4,5,6,7])  # adds a plot which is identified as plot #1
-autoplot.load('https://github.com/autoplot/dev/demos/tools/layout/2v_2h.vap')
-for i in range(4): autoplot.applot(i,[1,2,3,4,5,6,7],[4,5,6,4,5,6,7]) 
+import autoplot as ap
+ap.applot([1,2,3,4,5,6,7],[4,5,6,4,5,6,7])  # plots using the default plot.
+ap.applot(1,[1,2,3,4,5,6,7],[4,5,6,4,5,6,7])  # adds a plot which is identified as plot #1
+ap.load('https://github.com/autoplot/dev/demos/tools/layout/2v_2h.vap')
+for i in range(4): ap.applot(i,[1,2,3,4,5,6,7],[4,5,6,4,5,6,7]) 
 ```
 
 # Starting Autoplot from Python
@@ -57,5 +49,5 @@ launch into it from Python.
 
 ```python
 import autoplot
-autoplot.start('20230720a')  # v2023a_8 is the first version which will support this, and then a no-arg call can be used.
+ap.start('20230720a') 
 ```
