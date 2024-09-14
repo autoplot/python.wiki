@@ -46,3 +46,7 @@ slices_ap.plot(ds)
 
 # Creating static plots for Jupyter notebooks
 Jupyter notebooks provide a popular way for an analysis to be scripted, and Autoplot should be made to contribute to this environment as well.
+
+# See also 
+* https://jpype.readthedocs.io/en/latest/userguide.html#customization which talks about how to make Java objects have additional Python
+functionality, similar to how Jython does this.  For example QDataSets should be iterable, and ds[0] should call ds.value(0).
